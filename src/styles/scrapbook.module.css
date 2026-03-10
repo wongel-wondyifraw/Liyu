@@ -1,0 +1,115 @@
+/* src/styles/scrapbook.module.css */
+.polaroid {
+    background-color: white;
+    padding: 12px 12px 48px 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    border-radius: 4px;
+    position: relative;
+    transition: transform 0.3s ease, z-index 0s;
+    transform: rotate(-2deg);
+    cursor: pointer;
+    z-index: 1;
+}
+
+.polaroid:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+.polaroid:nth-child(3n) {
+    transform: rotate(-4deg);
+}
+
+.polaroid:hover {
+    transform: scale(1.05) rotate(0deg);
+    z-index: 10;
+}
+
+.polaroidCaption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-accent);
+    color: var(--color-soft-charcoal);
+    font-style: italic;
+    font-size: 0.9rem;
+}
+
+.floatingMemoryCard {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 8px 32px rgba(229, 152, 155, 0.15);
+    border-radius: 12px;
+    pointer-events: none;
+    padding: 1.5rem;
+}
+
+.heroSection {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background-color: var(--color-cream-white);
+    text-align: center;
+    padding: 1rem;
+}
+
+.sectionPadding {
+    padding: 5rem 1rem;
+}
+
+@media (min-width: 768px) {
+    .sectionPadding {
+        padding: 8rem 1rem;
+    }
+}
+
+.maxWidthContainer {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.scrollButton {
+    background: linear-gradient(to bottom right, var(--color-dusty-rose), var(--color-warm-gold)) !important;
+    border: none !important;
+    color: white !important;
+    box-shadow: 0 4px 14px 0 rgba(229, 152, 155, 0.39) !important;
+    height: auto !important;
+    padding: 12px 32px !important;
+    border-radius: 999px !important;
+    font-family: var(--font-accent) !important;
+    font-size: 1.1rem !important;
+}
+
+.scrollButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(229, 152, 155, 0.5) !important;
+}
+
+.bgSoftBlush {
+    background-color: var(--color-soft-blush);
+}
+
+.bgCreamWhite {
+    background-color: var(--color-cream-white);
+}
+
+.bgWarmIvory {
+    background-color: var(--color-warm-ivory);
+}
+
+.heartEmoji {
+    display: inline-block;
+    font-size: 5rem;
+    color: var(--color-muted-terracotta);
+    filter: drop-shadow(0 4px 10px rgba(200, 85, 61, 0.3));
+}
