@@ -1,13 +1,61 @@
-import { motion } from 'framer-motion';
-import { Typography, Button } from 'antd';
-import { HeartOutlined } from '@ant-design/icons';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Typography, Button, message } from 'antd';
+import { HeartOutlined, SmileOutlined } from '@ant-design/icons';
+import confetti from 'canvas-confetti';
 import styles from '../styles/scrapbook.module.css';
+import HuggingAvatars from './HuggingAvatars';
 
 const { Title, Text, Paragraph } = Typography;
 
+const missedYouMessages = [
+    "I missed you too! 🥺",
+    "Not as much as I missed you! ❤️",
+    "I missed you already! 🥰",
+    "Aww, I miss you more! 💕",
+    "My heart just smiled! 🥹",
+    "I was just thinking about you! 💭",
+    "Sending you the biggest hug right now! 🫂",
+    "You're my favorite thought! 💖",
+    "Missing you comes in waves... 🌊",
+    "I wish you were here! 👩‍❤️‍👨"
+];
+
 const Hero = () => {
+    const [messageApi, contextHolder] = message.useMessage();
+    const [showAvatars, setShowAvatars] = useState(false);
+
+    const handleMissedYou = () => {
+        const randomMsg = missedYouMessages[Math.floor(Math.random() * missedYouMessages.length)];
+        messageApi.open({
+            type: 'info',
+            content: randomMsg,
+            duration: 4,
+            style: { fontFamily: 'var(--font-accent)', fontSize: '1.2rem' }
+        });
+
+        // Trigger Screen Shake globally by adding class to body temporarily
+        document.body.classList.add(styles.shakeScreen);
+        setTimeout(() => document.body.classList.remove(styles.shakeScreen), 500);
+
+        setShowAvatars(true);
+        triggerElegantConfetti();
+    };
+
+    const triggerElegantConfetti = () => {
+        confetti({
+            particleCount: 100,
+            spread: 70,
+            origin: { y: 0.8 },
+            colors: ['#ff4d4f', '#ff85c0', '#ffffff']
+        });
+    };
+
     return (
-        <section className={styles.heroSection}>
+        <section className={styles.heroSection} style={{ position: 'relative' }}>
+            {contextHolder}
+            {showAvatars && <HuggingAvatars onComplete={() => setShowAvatars(false)} />}
+
             {/* Background Elements */}
             <div style={{ position: 'absolute', inset: 0, zIndex: 0, opacity: 0.3, pointerEvents: 'none' }}>
                 {[...Array(20)].map((_, i) => (
@@ -36,6 +84,41 @@ const Hero = () => {
                     />
                 ))}
             </div>
+
+            {/* You Missed Me Section - Top Right */}
+            <motion.div 
+                initial={{ opacity: 0, x: 50, rotate: 5 }}
+                animate={{ opacity: 1, x: 0, rotate: [5, -2, 2, 0] }}
+                transition={{ delay: 1, duration: 1.5, type: 'spring' }}
+                style={{
+                    position: 'absolute',
+                    top: '20px',
+                    right: '20px',
+                    zIndex: 20,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    background: 'rgba(255, 255, 255, 0.7)',
+                    backdropFilter: 'blur(10px)',
+                    padding: '1rem',
+                    borderRadius: '16px',
+                    boxShadow: '0 8px 32px rgba(229, 152, 155, 0.2)',
+                    border: '1px solid rgba(255, 255, 255, 0.5)'
+                }}
+            >
+                <Text strong style={{ fontFamily: 'var(--font-accent)', color: 'var(--color-primary)', marginBottom: '0.5rem', fontSize: '1.1rem' }}>
+                    You Missed Me?? 🥺
+                </Text>
+                <Button 
+                    type="primary" 
+                    shape="round" 
+                    icon={<SmileOutlined />} 
+                    onClick={handleMissedYou}
+                    style={{ backgroundColor: 'var(--color-dusty-rose)', borderColor: 'var(--color-dusty-rose)' }}
+                >
+                    I Missed You
+                </Button>
+            </motion.div>
 
             <div style={{ position: 'relative', zIndex: 10, maxWidth: '800px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '1.5rem' }}>
                 <motion.div

@@ -18,11 +18,33 @@ const Header = ({ isDarkMode, setIsDarkMode, isMusicPlaying, setIsMusicPlaying }
     const { scrollYProgress } = useScroll();
     const [current, setCurrent] = useState('story');
     const audioRef = useRef(null);
-
     useEffect(() => {
-        audioRef.current = new Audio('https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3'); 
-        audioRef.current.loop = true;
-        audioRef.current.volume = 0.5;
+        // Try common formats if the user has different versions
+        const formats = ['m4a', 'ogg', 'mp3'];
+        let loaded = false;
+
+        const tryLoad = (index) => {
+            if (index >= formats.length) return;
+            
+            const audio = new Audio(`/music.${formats[index]}`);
+            audio.loop = true;
+            audioRef.current = audio;
+
+            audio.addEventListener('canplaythrough', () => {
+                if (!loaded) {
+                    loaded = true;
+                    console.log(`Successfully loaded: music.${formats[index]}`);
+                }
+            }, { once: true });
+
+            audio.addEventListener('error', () => {
+                if (!loaded) {
+                    tryLoad(index + 1);
+                }
+            }, { once: true });
+        };
+
+        tryLoad(0);
         
         return () => {
             if (audioRef.current) {
@@ -32,17 +54,19 @@ const Header = ({ isDarkMode, setIsDarkMode, isMusicPlaying, setIsMusicPlaying }
         };
     }, []);
 
-    useEffect(() => {
-        if (!audioRef.current) return;
-        if (isMusicPlaying) {
-            audioRef.current.play().catch(err => {
-                console.log("Audio playback was prevented:", err);
-                setIsMusicPlaying(false);
-            });
-        } else {
-            audioRef.current.pause();
+    const handleMusicToggle = (checked) => {
+        setIsMusicPlaying(checked);
+        if (audioRef.current) {
+            if (checked) {
+                audioRef.current.play().catch(err => {
+                    console.log("Audio playback was prevented:", err);
+                    setIsMusicPlaying(false);
+                });
+            } else {
+                audioRef.current.pause();
+            }
         }
-    }, [isMusicPlaying]);
+    };
 
     const items = [
         {
@@ -123,7 +147,7 @@ const Header = ({ isDarkMode, setIsDarkMode, isMusicPlaying, setIsMusicPlaying }
                             checkedChildren={<CustomerServiceOutlined />} 
                             unCheckedChildren={<CustomerServiceOutlined />} 
                             checked={isMusicPlaying}
-                            onChange={setIsMusicPlaying}
+                            onChange={handleMusicToggle}
                             title="Toggle Music"
                         />
                         <Switch 
