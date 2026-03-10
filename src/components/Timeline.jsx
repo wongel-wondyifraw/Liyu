@@ -2,35 +2,12 @@ import { motion } from 'framer-motion';
 import { Typography, Timeline as AntTimeline } from 'antd';
 import { HeartFilled } from '@ant-design/icons';
 import styles from '../styles/scrapbook.module.css';
+import textsData from '../data/texts.json';
 
 const { Title, Text, Paragraph } = Typography;
 
-const events = [
-    {
-        title: "The Day We Met",
-        description: "The moment everything changed. A simple hello that rewrote my future.",
-        date: "First Hello",
-        color: "var(--color-dusty-rose)"
-    },
-    {
-        title: "Our First Laugh",
-        description: "I knew right then that I wanted to make you smile for the rest of my life.",
-        date: "Connection",
-        color: "var(--color-muted-terracotta)"
-    },
-    {
-        title: "The Moment I Knew",
-        description: "My heart quietly whispered, 'This is it.' You became my favorite notification and my safest place.",
-        date: "Realization",
-        color: "var(--color-warm-gold)"
-    },
-    {
-        title: "Every Day Since",
-        description: "Building our story, one beautiful memory at a time. Thank you for being my partner, my best friend, my love.",
-        date: "Forever",
-        color: "var(--color-dusty-rose)"
-    },
-];
+// We assign romantic colors dynamically based on index if not stored in json
+const colors = ["var(--color-dusty-rose)", "var(--color-muted-terracotta)", "var(--color-warm-gold)", "var(--color-primary, #ff4d4f)"];
 
 const Timeline = () => {
     return (
@@ -55,33 +32,36 @@ const Timeline = () => {
                     viewport={{ once: true }}
                 >
                     <AntTimeline mode="alternate">
-                        {events.map((event, index) => (
-                            <AntTimeline.Item
-                                key={index}
-                                dot={<HeartFilled style={{ fontSize: '1.2rem', color: event.color }} />}
-                                color={event.color}
-                            >
-                                <div style={{
-                                    padding: '1.5rem',
-                                    background: 'rgba(255,255,255,0.8)',
-                                    backdropFilter: 'blur(4px)',
-                                    borderRadius: '8px',
-                                    boxShadow: '0 4px 15px rgba(229, 152, 155, 0.2)',
-                                    marginBottom: '2rem',
-                                    textAlign: index % 2 === 0 ? 'right' : 'left'
-                                }}>
-                                    <Title level={4} style={{ margin: 0, color: 'var(--color-deep-cocoa)', fontFamily: 'var(--font-heading)' }}>
-                                        {event.title}
-                                    </Title>
-                                    <Paragraph style={{ marginTop: '0.5rem', marginBottom: '0.5rem', color: 'var(--color-soft-charcoal)' }}>
-                                        {event.description}
-                                    </Paragraph>
-                                    <Text strong style={{ fontSize: '0.8rem', color: 'var(--color-warm-gold)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                                        {event.date}
-                                    </Text>
-                                </div>
-                            </AntTimeline.Item>
-                        ))}
+                        {textsData.map((event, index) => {
+                            const eventColor = colors[index % colors.length];
+                            return (
+                                <AntTimeline.Item
+                                    key={event.id || index}
+                                    dot={<HeartFilled style={{ fontSize: '1.2rem', color: eventColor }} />}
+                                    color={eventColor}
+                                >
+                                    <div style={{
+                                        padding: '1.5rem',
+                                        background: 'rgba(255,255,255,0.8)',
+                                        backdropFilter: 'blur(4px)',
+                                        borderRadius: '8px',
+                                        boxShadow: '0 4px 15px rgba(229, 152, 155, 0.2)',
+                                        marginBottom: '2rem',
+                                        textAlign: index % 2 === 0 ? 'right' : 'left'
+                                    }}>
+                                        <Title level={4} style={{ margin: 0, color: 'var(--color-deep-cocoa)', fontFamily: 'var(--font-heading)' }}>
+                                            {event.title}
+                                        </Title>
+                                        <Paragraph style={{ marginTop: '0.5rem', marginBottom: '0.5rem', color: 'var(--color-soft-charcoal)' }}>
+                                            {event.content}
+                                        </Paragraph>
+                                        <Text strong style={{ fontSize: '0.8rem', color: 'var(--color-warm-gold)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                                            {event.id.replace(/-/g, ' ')}
+                                        </Text>
+                                    </div>
+                                </AntTimeline.Item>
+                            );
+                        })}
                     </AntTimeline>
                 </motion.div>
             </div>
